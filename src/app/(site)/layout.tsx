@@ -77,7 +77,6 @@ export default async function RootLayout({
       profile?.profileImage?.image ||
       "https://cletusntsoereng.com/img/cletus-1.png",
     jobTitle: "Software Developer",
-    email: `mailto:${profile?.email || "contact@cletusntsoereng.com"}`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Maseru",

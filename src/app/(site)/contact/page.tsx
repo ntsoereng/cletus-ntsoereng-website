@@ -30,12 +30,9 @@ export default function ContactPage() {
           <p className="mt-5 max-w-md text-lg leading-8">
             Need a website, application, or software system? Send me a message
             or email me at{" "}
-            <a
-              href="mailto:contact@cletusntsoereng.com"
-              className="text-link underline decoration-slate-300 underline-offset-4 dark:decoration-slate-600"
-            >
-              contact@cletusntsoereng.com
-            </a>
+            <span className="font-medium text-ink dark:text-white">
+              contact [at] cletusntsoereng.com
+            </span>
             .
           </p>
         </header>
