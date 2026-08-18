@@ -11,4 +11,8 @@ export const navLinks = [
     title: "About",
     slug: "/about",
   },
+  {
+    title: "Contact",
+    slug: "/contact",
+  },
 ];

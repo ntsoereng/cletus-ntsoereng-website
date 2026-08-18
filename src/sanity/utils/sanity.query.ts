@@ -39,6 +39,7 @@ export async function getProjects(): Promise<ProjectType[]> {
       "slug": slug.current,
       tagline,
       "projectLogo": projectLogo.asset->url,
+      coverImage {alt, "image": asset->url},
     }`
   );
 }

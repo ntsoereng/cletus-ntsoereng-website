@@ -1,85 +1,88 @@
-import { getSingleProject } from "@/sanity/utils/sanity.query";
 import { PortableText } from "@portabletext/react";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { getSingleProject } from "@/sanity/utils/sanity.query";
 
 type Props = {
-  params: Promise<{
-    project: string;
-  }>;
+  params: Promise<{ project: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project: slug } = await params;
   const project = await getSingleProject(slug);
+  const image = project.coverImage?.image;
 
   return {
-    title: `${project.name} | Project`,
+    title: project.name,
     description: project.tagline,
+    alternates: { canonical: `/projects/${slug}` },
     openGraph: {
-      images: project.coverImage?.image || "fallback project image",
       title: project.name,
       description: project.tagline,
+      url: `/projects/${slug}`,
+      type: "article",
+      images: image ? [{ url: image, alt: project.coverImage?.alt || project.name }] : [],
+    },
+    twitter: {
+      card: image ? "summary_large_image" : "summary",
+      title: project.name,
+      description: project.tagline,
+      images: image ? [image] : [],
     },
   };
 }
 
-export default async function Project({ params }: Props) {
+export default async function ProjectPage({ params }: Props) {
   const { project: slug } = await params;
   const project = await getSingleProject(slug);
 
   return (
-    <main className="section-shell pt-36 sm:pt-44">
-      <article className="mx-auto max-w-5xl">
+    <main className="section-shell pt-32 sm:pt-40">
+      <article>
         <Link href="/projects" className="text-link text-sm">
-          <span aria-hidden="true">←</span> All projects
+          ← Projects
         </Link>
 
-        <header className="mt-10 grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+        <header className="mt-12 grid gap-8 border-b border-slate-200 pb-10 dark:border-white/10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="eyebrow">Case study</p>
-            <h1 className="mt-5 text-balance text-5xl font-black leading-none tracking-[-0.05em] sm:text-6xl">
+            <h1 className="text-balance text-5xl font-semibold leading-tight tracking-[-0.045em] sm:text-6xl">
               {project.name}
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8">{project.tagline}</p>
           </div>
           {project.projectUrl && (
-          <a
-            href={project.projectUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="button-primary"
-          >
-            Visit live website <span aria-hidden="true">↗</span>
-          </a>
+            <a
+              href={project.projectUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="button-secondary"
+            >
+              Visit website ↗
+            </a>
           )}
         </header>
 
-        <Image
-          src={project.coverImage?.image || "/project/project-cover.png"}
-          width={1400}
-          height={875}
-          alt={project.coverImage?.alt || project.name}
-          priority
-          className="mt-14 aspect-[16/10] w-full rounded-3xl border border-slate-200 object-cover dark:border-white/10"
-        />
+        {project.coverImage?.image && (
+          <Image
+            src={project.coverImage.image}
+            width={1400}
+            height={1050}
+            alt={project.coverImage.alt || project.name}
+            priority
+            className="mt-10 aspect-[4/3] w-full object-cover"
+          />
+        )}
 
-        <div className="prose-copy mx-auto mt-16 flex max-w-3xl flex-col gap-y-6 text-lg leading-8">
+        <div className="prose-copy mx-auto mt-14 flex max-w-3xl flex-col gap-y-6 text-lg leading-8">
           <PortableText value={project.description} />
         </div>
 
-        <aside className="mx-auto mt-20 flex max-w-3xl flex-col items-start justify-between gap-6 border-t border-slate-200 pt-10 dark:border-white/10 sm:flex-row sm:items-center">
-          <div>
-            <h2 className="text-xl font-black">Like what you see?</h2>
-            <p className="mt-1 text-sm">Let&apos;s talk about what I can build for you.</p>
-          </div>
-          <a
-            href="mailto:contact@cletusntsoereng.com?subject=Project%20enquiry"
-            className="button-secondary"
-          >
-            Start a project
-          </a>
+        <aside className="mx-auto mt-16 flex max-w-3xl flex-col items-start justify-between gap-6 border-t border-slate-200 pt-8 dark:border-white/10 sm:flex-row sm:items-center">
+          <p className="text-base text-ink dark:text-white">Have a project in mind?</p>
+          <Link href="/contact" className="text-link">
+            Contact me →
+          </Link>
         </aside>
       </article>
     </main>

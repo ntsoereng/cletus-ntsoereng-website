@@ -1,8 +1,28 @@
 import { PortableText } from "@portabletext/react";
-import { getProfile } from "@/sanity/utils/sanity.query";
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { getProfile } from "@/sanity/utils/sanity.query";
 
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Learn about Cletus Ntsoereng, a software developer building websites, applications, digital products, and software systems from Maseru, Lesotho.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Cletus Ntsoereng",
+    description:
+      "Software developer building websites, applications, digital products, and software systems.",
+    url: "/about",
+  },
+  twitter: {
+    title: "About Cletus Ntsoereng",
+    description:
+      "Software developer building websites, applications, digital products, and software systems.",
+  },
+};
 
 export default async function About() {
   const profiles = await getProfile();
@@ -13,70 +33,43 @@ export default async function About() {
   }
 
   return (
-    <main>
-      <section className="section-shell pt-36 sm:pt-44">
-        <div className="grid items-start gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          <div className="relative">
-            <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-brand-soft dark:bg-brand/10" />
-            <Image
-              className="aspect-[4/5] w-full rounded-[1.6rem] object-cover grayscale transition duration-500 hover:grayscale-0"
-              src={profile.profileImage.image}
-              alt={profile.profileImage.alt}
-              priority
-              width={700}
-              height={875}
-            />
-          </div>
+    <main className="section-shell pt-32 sm:pt-40">
+      <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <Image
+          className="aspect-[4/5] w-full object-cover"
+          src={profile.profileImage.image}
+          alt={profile.profileImage.alt}
+          priority
+          width={700}
+          height={875}
+        />
 
-          <div>
-            <p className="eyebrow">About me</p>
-            <h1 className="mt-6 text-balance text-4xl font-black leading-[1.05] tracking-[-0.045em] sm:text-6xl">
-              A developer who cares about the reason behind every pixel.
-            </h1>
-            <div className="prose-copy mt-8 space-y-5 text-lg leading-8">
-              <PortableText value={profile.fullBio} />
-            </div>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a
-                href={`mailto:${profile.email}?subject=Project%20enquiry`}
-                className="button-primary"
-              >
-                Work with me
-              </a>
-              <a
-                href="https://github.com/ntsoereng"
-                rel="noreferrer"
-                target="_blank"
-                className="button-secondary"
-              >
-                View GitHub <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+        <div>
+          <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+            About
+          </p>
+          <h1 className="mt-5 text-balance text-4xl font-semibold leading-tight tracking-[-0.04em] sm:text-6xl">
+            {profile.headline}
+          </h1>
+          <div className="prose-copy mt-8 space-y-5 text-lg leading-8">
+            <PortableText value={profile.fullBio} />
           </div>
+          <Link href="/contact" className="button-primary mt-10">
+            Contact me
+          </Link>
         </div>
-      </section>
+      </div>
 
-      <section className="section-shell pt-0">
-        <div className="grid gap-12 border-t border-slate-200 pt-16 dark:border-white/10 lg:grid-cols-[0.65fr_1.35fr]">
-          <div>
-            <p className="eyebrow">Capabilities</p>
-            <h2 className="mt-5 text-3xl font-black tracking-tight">
-              Tools are only useful when they solve the right problem.
-            </h2>
-          </div>
-          <ul className="grid gap-3 sm:grid-cols-2">
+      {profile.skills?.length > 0 && (
+        <section className="mt-20 grid gap-8 border-t border-slate-200 pt-10 dark:border-white/10 md:grid-cols-[1fr_2fr]">
+          <h2 className="text-xl font-semibold">Capabilities</h2>
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-slate-600 dark:text-slate-300">
             {profile.skills.map((skill) => (
-              <li
-                key={skill}
-                className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 font-semibold dark:border-white/10 dark:bg-white/[0.03]"
-              >
-                <span className="size-2 rounded-full bg-brand" />
-                {skill}
-              </li>
+              <li key={skill}>{skill}</li>
             ))}
           </ul>
-        </div>
-      </section>
+        </section>
+      )}
     </main>
   );
 }

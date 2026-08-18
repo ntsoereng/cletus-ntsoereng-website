@@ -1,67 +1,55 @@
-import { getProjects } from "@/sanity/utils/sanity.query";
+import Image from "next/image";
 import Link from "next/link";
+import { getProjects } from "@/sanity/utils/sanity.query";
 
 export default async function Projects() {
   const projects = await getProjects();
 
   return (
-    <main className="section-shell pt-36 sm:pt-44">
-      <header className="max-w-4xl">
-        <p className="eyebrow">Selected projects</p>
-        <h1 className="mt-6 text-balance text-5xl font-black leading-none tracking-[-0.05em] sm:text-6xl">
-          Digital work built to make a difference.
+    <main className="section-shell pt-32 sm:pt-40">
+      <header className="max-w-3xl border-b border-slate-200 pb-10 dark:border-white/10">
+        <h1 className="text-balance text-5xl font-semibold leading-tight tracking-[-0.045em] sm:text-6xl">
+          Projects
         </h1>
-        <p className="mt-7 max-w-2xl text-lg leading-8 sm:text-xl">
-          A selection of websites and digital products where strategy, design,
-          and code came together to solve a real problem.
+        <p className="mt-5 max-w-xl text-lg leading-8">
+          Selected websites, applications, and software systems.
         </p>
       </header>
 
-      <div className="mt-16 grid gap-6 md:grid-cols-2">
-        {projects.map((project, index) => (
+      <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
+        {projects.map((project) => (
           <Link
             href={`/projects/${project.slug}`}
             key={project._id}
             className="project-card group"
           >
-            <div className={`project-visual aspect-[16/10] project-visual-${(index % 3) + 1}`}>
-              <span className="font-mono text-6xl font-black text-white/90 sm:text-7xl">
-                {project.name.slice(0, 2).toUpperCase()}
-              </span>
-              <span className="absolute bottom-5 left-5 rounded-full border border-white/20 bg-black/15 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">
-                Web development
-              </span>
-            </div>
-            <div className="p-7 sm:p-8">
-              <div className="flex items-start justify-between gap-6">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-brand">
-                    Project {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <h2 className="mt-2 text-2xl font-bold">{project.name}</h2>
-                  <p className="mt-3 leading-7">{project.tagline}</p>
-                </div>
-                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-slate-200 transition group-hover:-translate-y-1 group-hover:bg-ink group-hover:text-white dark:border-white/10 dark:group-hover:bg-white dark:group-hover:text-ink">
-                  ↗
+            <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-white/5">
+              {project.coverImage?.image ? (
+                <Image
+                  src={project.coverImage.image}
+                  alt={project.coverImage.alt || project.name}
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover transition duration-300 group-hover:scale-[1.02]"
+                />
+              ) : (
+                <span className="absolute inset-0 grid place-items-center text-sm text-slate-400">
+                  {project.name}
                 </span>
+              )}
+            </div>
+            <div className="mt-5 flex items-start justify-between gap-5">
+              <div>
+                <h2 className="text-xl font-semibold">{project.name}</h2>
+                <p className="mt-2 leading-7">{project.tagline}</p>
               </div>
+              <span aria-hidden="true" className="mt-1 text-slate-400 transition group-hover:translate-x-1 group-hover:text-ink dark:group-hover:text-white">
+                →
+              </span>
             </div>
           </Link>
         ))}
       </div>
-
-      <aside className="mt-20 flex flex-col items-start justify-between gap-6 rounded-3xl bg-brand-soft p-8 dark:bg-brand/10 sm:flex-row sm:items-center sm:p-10">
-        <div>
-          <h2 className="text-2xl font-black">Have a project in mind?</h2>
-          <p className="mt-2">Let&apos;s turn it into something clear, useful, and memorable.</p>
-        </div>
-        <a
-          href="mailto:contact@cletusntsoereng.com?subject=Project%20enquiry"
-          className="button-primary shrink-0"
-        >
-          Start a conversation
-        </a>
-      </aside>
     </main>
   );
 }

@@ -31,6 +31,6 @@ export type ProjectType = {
   slug: string;
   projectLogo: string;
   projectUrl: string;
-  coverImage: { alt: string | null; image: string };
+  coverImage?: { alt: string | null; image: string };
   description: PortableTextBlock[];
 };
