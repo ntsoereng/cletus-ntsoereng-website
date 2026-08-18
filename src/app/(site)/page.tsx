@@ -14,19 +14,19 @@ export default async function Home() {
 
   return (
     <main>
-      <section className="border-b border-slate-200 px-5 pb-24 pt-40 dark:border-white/10 sm:px-8 sm:pb-32 sm:pt-48">
+      <section className="hero-parallax-shell border-b border-slate-200 px-5 pb-24 pt-40 dark:border-white/10 sm:px-8 sm:pb-32 sm:pt-48">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-7 text-sm font-medium text-slate-500 dark:text-slate-400">
+          <p className="hero-kicker mb-7 text-sm font-medium text-slate-500 dark:text-slate-400">
             Cletus Ntsoereng · Software developer
           </p>
-          <h1 className="max-w-5xl text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.055em] text-ink dark:text-white sm:text-7xl lg:text-[5.5rem]">
+          <h1 className="hero-parallax max-w-5xl text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.055em] text-ink dark:text-white sm:text-7xl lg:text-[5.5rem]">
             I build software, digital products, and systems.
           </h1>
-          <p className="mt-8 max-w-2xl text-pretty text-lg leading-8 text-slate-600 dark:text-slate-300 sm:text-xl">
+          <p className="hero-support mt-8 max-w-2xl text-pretty text-lg leading-8 text-slate-600 dark:text-slate-300 sm:text-xl">
             {profile?.shortBio ||
               "I help people and businesses turn ideas into thoughtful, well-built digital experiences."}
           </p>
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="hero-actions mt-10 flex flex-wrap gap-4">
             <Link href="/projects" className="button-primary">
               View projects
             </Link>
@@ -38,7 +38,7 @@ export default async function Home() {
       </section>
 
       {featuredProjects.length > 0 && (
-        <section className="section-shell">
+        <section className="section-shell scroll-reveal">
           <div className="flex items-end justify-between gap-6 border-b border-slate-200 pb-6 dark:border-white/10">
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               Selected projects
@@ -52,7 +52,7 @@ export default async function Home() {
               <Link
                 href={`/projects/${project.slug}`}
                 key={project._id}
-                className="project-card group"
+                className="project-card scroll-reveal group"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-white/5">
                   {project.coverImage?.image ? (

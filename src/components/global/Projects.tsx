@@ -7,7 +7,7 @@ export default async function Projects() {
 
   return (
     <main className="section-shell pt-32 sm:pt-40">
-      <header className="max-w-3xl border-b border-slate-200 pb-10 dark:border-white/10">
+      <header className="scroll-reveal max-w-3xl border-b border-slate-200 pb-10 dark:border-white/10">
         <h1 className="text-balance text-5xl font-semibold leading-tight tracking-[-0.045em] sm:text-6xl">
           Projects
         </h1>
@@ -21,7 +21,7 @@ export default async function Projects() {
           <Link
             href={`/projects/${project.slug}`}
             key={project._id}
-            className="project-card group"
+            className="project-card scroll-reveal group"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-white/5">
               {project.coverImage?.image ? (

@@ -1,5 +1,6 @@
 import { defineType, defineField } from "sanity";
 import { BiPackage } from "react-icons/bi";
+import { richTextBlock } from "./richTextBlock";
 
 const projectType = defineType({
   name: "project",
@@ -61,7 +62,7 @@ const projectType = defineType({
       title: "Project Description",
       type: "array",
       description: "Write a full description about this project",
-      of: [{ type: "block" }],
+      of: [richTextBlock],
     }),
   ],
 });

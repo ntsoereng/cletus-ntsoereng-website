@@ -1,5 +1,6 @@
 import { defineField, defineType } from "sanity";
 import { BiUser } from "react-icons/bi";
+import { richTextBlock } from "./richTextBlock";
 
 export const profileType = defineType({
   name: "profile",
@@ -54,7 +55,7 @@ export const profileType = defineType({
       name: "fullBio",
       title: "Full Bio",
       type: "array",
-      of: [{ type: "block" }],
+      of: [richTextBlock],
     },
     {
       name: "resumeURL",

@@ -159,12 +159,243 @@ button {
   display: block;
 }
 
-.prose-copy p {
+.project-card img {
+  transition-duration: 500ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rich-text > * + * {
+  margin-top: 1.25rem;
+}
+
+.rich-text p,
+.rich-text li {
   color: #475569;
 }
 
-.dark .prose-copy p {
+.dark .rich-text p,
+.dark .rich-text li {
   color: #a1a1aa;
+}
+
+.rich-text h2,
+.rich-text h3,
+.rich-text h4 {
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.rich-text h2 {
+  margin-top: 3rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 650;
+}
+
+.rich-text h3 {
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
+  font-weight: 650;
+}
+
+.rich-text h4 {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.rich-text ul,
+.rich-text ol {
+  display: grid;
+  gap: 0.65rem;
+  padding-left: 1.4rem;
+}
+
+.rich-text ul {
+  list-style: disc;
+}
+
+.rich-text ol {
+  list-style: decimal;
+}
+
+.rich-text li {
+  padding-left: 0.3rem;
+}
+
+.rich-text li::marker {
+  color: #1769aa;
+  font-weight: 700;
+}
+
+.rich-text strong {
+  color: #171717;
+  font-weight: 700;
+}
+
+.dark .rich-text strong {
+  color: #f4f4f5;
+}
+
+.rich-text a {
+  color: #1769aa;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+.dark .rich-text a {
+  color: #7dd3fc;
+}
+
+.rich-text blockquote {
+  border-left: 2px solid #1769aa;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  color: #334155;
+  font-size: 1.15em;
+  font-style: italic;
+}
+
+.dark .rich-text blockquote {
+  color: #d4d4d8;
+}
+
+.rich-text code {
+  border-radius: 0.2rem;
+  background: #f1f5f9;
+  padding: 0.15em 0.35em;
+  color: #0f172a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.dark .rich-text code {
+  background: #27272a;
+  color: #e4e4e7;
+}
+
+.page-enter {
+  animation: page-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-kicker,
+.hero-parallax,
+.hero-support,
+.hero-actions {
+  animation: hero-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-parallax {
+  animation-delay: 70ms;
+}
+
+.hero-support {
+  animation-delay: 140ms;
+}
+
+.hero-actions {
+  animation-delay: 210ms;
+}
+
+.parallax-media-frame {
+  overflow: hidden;
+}
+
+.loading-skeleton {
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: linear-gradient(90deg, #eef1f4 25%, #f8fafc 45%, #eef1f4 65%);
+  background-size: 220% 100%;
+  animation: loading-shimmer 1.4s ease-in-out infinite;
+}
+
+.dark .loading-skeleton {
+  background: linear-gradient(90deg, #202024 25%, #2b2b30 45%, #202024 65%);
+  background-size: 220% 100%;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-scroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(3.5rem);
+  }
+}
+
+@keyframes media-parallax {
+  from {
+    transform: translateY(-2rem) scale(1.08);
+  }
+  to {
+    transform: translateY(2rem) scale(1.08);
+  }
+}
+
+@keyframes loading-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-reveal {
+    animation: scroll-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+
+  .hero-parallax {
+    animation-name: hero-enter, hero-scroll;
+    animation-duration: 700ms, auto;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1), linear;
+    animation-fill-mode: both, both;
+    animation-delay: 70ms, 0ms;
+    animation-timeline: auto, scroll(root);
+    animation-range: normal, 0 70vh;
+  }
+
+  .parallax-media {
+    animation: media-parallax linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
 }
 
 .form-label {
@@ -202,5 +433,29 @@ button {
 @media (min-width: 640px) {
   .section-shell {
     padding-inline: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .scroll-reveal,
+  .hero-parallax,
+  .parallax-media {
+    opacity: 1;
+    transform: none;
+    animation-timeline: auto;
   }
 }

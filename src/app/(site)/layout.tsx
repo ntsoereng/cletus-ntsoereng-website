@@ -3,6 +3,7 @@ import "../globals.css";
 import Navbar from "@/components/global/Navbar";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import Footer from "@/components/global/Footer";
+import { getProfile } from "@/sanity/utils/sanity.query";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cletusntsoereng.com"),
@@ -57,44 +58,48 @@ export const metadata: Metadata = {
   },
 };
 
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Cletus Ntsoereng",
-  url: "https://cletusntsoereng.com",
-  image: "https://cletusntsoereng.com/img/cletus-1.png",
-  jobTitle: "Software Developer",
-  email: "mailto:contact@cletusntsoereng.com",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Maseru",
-    addressCountry: "LS",
-  },
-  sameAs: [
-    "https://github.com/ntsoereng",
-    "https://linkedin.com/in/ntsoereng",
-    "https://instagram.com/ntsoereng",
-  ],
-  knowsAbout: [
-    "Software development",
-    "Web application development",
-    "Full-stack development",
-    "Software systems",
-    "Product design",
-  ],
-};
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const profiles = await getProfile();
+  const profile = profiles[0];
+  const sameAs = Object.values(profile?.socialLinks || {}).filter(
+    (url): url is string => Boolean(url),
+  );
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile?.fullName || "Cletus Ntsoereng",
+    url: "https://cletusntsoereng.com",
+    image:
+      profile?.profileImage?.image ||
+      "https://cletusntsoereng.com/img/cletus-1.png",
+    jobTitle: "Software Developer",
+    email: `mailto:${profile?.email || "contact@cletusntsoereng.com"}`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Maseru",
+      addressCountry: "LS",
+    },
+    sameAs,
+    knowsAbout: [
+      "Software development",
+      "Web application development",
+      "Full-stack development",
+      "Software systems",
+      "Product design",
+    ],
+  };
+  const structuredData = JSON.stringify(personSchema).replace(/</g, "\\u003c");
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: structuredData }}
         />
         <ThemeProvider
           defaultTheme="system"
@@ -103,7 +108,10 @@ export default function RootLayout({
         >
           <Navbar />
           {children}
-          <Footer />
+          <Footer
+            fullName={profile?.fullName}
+            socialLinks={profile?.socialLinks}
+          />
         </ThemeProvider>
       </body>
     </html>

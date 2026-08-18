@@ -13,7 +13,11 @@ export type ProfileType = {
   fullBio: PortableTextBlock[];
   location: string;
   resumeURL: string;
-  socialLinks: string[];
+  socialLinks?: {
+    github?: string;
+    linkedin?: string;
+    instagram?: string;
+  };
   skills: string[];
 };
 

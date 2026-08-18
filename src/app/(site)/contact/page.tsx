@@ -23,7 +23,7 @@ export default function ContactPage() {
   return (
     <main className="section-shell pt-32 sm:pt-40">
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-        <header>
+        <header className="scroll-reveal">
           <h1 className="text-balance text-5xl font-semibold leading-tight tracking-[-0.045em] sm:text-6xl">
             Contact
           </h1>
@@ -39,7 +39,9 @@ export default function ContactPage() {
             .
           </p>
         </header>
-        <ContactForm />
+        <div className="scroll-reveal">
+          <ContactForm />
+        </div>
       </div>
     </main>
   );

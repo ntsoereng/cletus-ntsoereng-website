@@ -1,16 +1,15 @@
-export default function Loading() {
+export default function ProjectLoading() {
   return (
-    <div className="max-w-3xl mx-auto lg:px-0 px-8">
-      <div className="flex items-center justify-between mb-6">
-        <span className="w-52 h-11 bg-[#1d1d20] rounded-sm animate-pulse"></span>
-        <span className="w-20 h-11 bg-[#1d1d20] rounded-sm animate-pulse"></span>
+    <main className="section-shell pt-32 sm:pt-40" aria-busy="true" aria-label="Loading project">
+      <div className="loading-skeleton h-4 w-24" />
+      <div className="loading-skeleton mt-12 h-16 max-w-3xl sm:h-20" />
+      <div className="loading-skeleton mt-5 h-7 max-w-xl" />
+      <div className="loading-skeleton mt-12 aspect-[4/3] w-full" />
+      <div className="mx-auto mt-14 max-w-3xl space-y-4">
+        <div className="loading-skeleton h-5 w-full" />
+        <div className="loading-skeleton h-5 w-full" />
+        <div className="loading-skeleton h-5 w-4/5" />
       </div>
-      <div className="w-full h-96 mb-8 bg-[#1d1d20] rounded-sm animate-pulse"></div>
-
-      <div className="flex flex-col gap-y-2">
-        <span className="w-full h-5 bg-[#1d1d20] rounded-sm animate-pulse"></span>
-        <span className="w-full h-5 bg-[#1d1d20] rounded-sm animate-pulse"></span>
-      </div>
-    </div>
+    </main>
   );
 }

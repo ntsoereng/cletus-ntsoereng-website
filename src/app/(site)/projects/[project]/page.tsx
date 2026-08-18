@@ -1,8 +1,8 @@
-import { PortableText } from "@portabletext/react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getSingleProject } from "@/sanity/utils/sanity.query";
+import PortableContent from "@/components/global/PortableContent";
 
 type Props = {
   params: Promise<{ project: string }>;
@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: Props) {
           ← Projects
         </Link>
 
-        <header className="mt-12 grid gap-8 border-b border-slate-200 pb-10 dark:border-white/10 lg:grid-cols-[1fr_auto] lg:items-end">
+        <header className="scroll-reveal mt-12 grid gap-8 border-b border-slate-200 pb-10 dark:border-white/10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <h1 className="text-balance text-5xl font-semibold leading-tight tracking-[-0.045em] sm:text-6xl">
               {project.name}
@@ -70,15 +70,15 @@ export default async function ProjectPage({ params }: Props) {
             height={1050}
             alt={project.coverImage.alt || project.name}
             priority
-            className="mt-10 aspect-[4/3] w-full object-cover"
+            className="scroll-reveal mt-10 aspect-[4/3] w-full object-cover"
           />
         )}
 
-        <div className="prose-copy mx-auto mt-14 flex max-w-3xl flex-col gap-y-6 text-lg leading-8">
-          <PortableText value={project.description} />
+        <div className="rich-text scroll-reveal mx-auto mt-14 max-w-3xl text-lg leading-8">
+          <PortableContent value={project.description} />
         </div>
 
-        <aside className="mx-auto mt-16 flex max-w-3xl flex-col items-start justify-between gap-6 border-t border-slate-200 pt-8 dark:border-white/10 sm:flex-row sm:items-center">
+        <aside className="scroll-reveal mx-auto mt-16 flex max-w-3xl flex-col items-start justify-between gap-6 border-t border-slate-200 pt-8 dark:border-white/10 sm:flex-row sm:items-center">
           <p className="text-base text-ink dark:text-white">Have a project in mind?</p>
           <Link href="/contact" className="text-link">
             Contact me →
