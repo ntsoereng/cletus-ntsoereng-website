@@ -30,7 +30,7 @@ export default async function Projects() {
                   alt={project.coverImage.alt || project.name}
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition duration-300 group-hover:scale-[1.02]"
+                  className="object-contain"
                 />
               ) : (
                 <span className="absolute inset-0 grid place-items-center text-sm text-slate-400">

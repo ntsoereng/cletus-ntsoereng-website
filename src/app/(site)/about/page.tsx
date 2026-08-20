@@ -6,6 +6,39 @@ import PortableContent from "@/components/global/PortableContent";
 
 export const revalidate = 3600;
 
+const processSteps = [
+  {
+    title: "Brainstorm",
+    description:
+      "We explore the idea, the problem it solves, and what a successful outcome looks like.",
+  },
+  {
+    title: "Requirements",
+    description:
+      "I gather the content, features, technical needs, and constraints that will shape the work.",
+  },
+  {
+    title: "Scope & budget",
+    description:
+      "We agree on priorities, deliverables, timing, and a practical budget before development begins.",
+  },
+  {
+    title: "Development",
+    description:
+      "I design and build in focused stages, sharing progress and inviting feedback along the way.",
+  },
+  {
+    title: "Launch",
+    description:
+      "After testing and final approval, I prepare the product and take it live with care.",
+  },
+  {
+    title: "Ongoing support",
+    description:
+      "We can arrange maintenance, updates, and improvements after launch based on what you need.",
+  },
+];
+
 export const metadata: Metadata = {
   title: "About",
   description:
@@ -72,6 +105,33 @@ export default async function About() {
           </ul>
         </section>
       )}
+
+      <section className="scroll-reveal mt-20 border-t border-slate-200 pt-10 dark:border-white/10">
+        <div className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-8">
+          <h2 className="text-xl font-semibold">How I work</h2>
+          <p className="max-w-2xl leading-7 text-slate-600 dark:text-slate-300">
+            A clear, collaborative process from the first conversation to
+            launch—and support beyond it.
+          </p>
+        </div>
+
+        <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {processSteps.map((step, index) => (
+            <li
+              key={step.title}
+              className="border-t border-slate-200 pt-5 dark:border-white/10"
+            >
+              <span className="text-xs font-semibold tabular-nums text-brand dark:text-sky-300">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-3 font-semibold">{step.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                {step.description}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
     </main>
   );
 }
