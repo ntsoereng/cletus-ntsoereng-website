@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import "@fontsource-variable/dm-sans/index.css";
 import "../globals.css";
 import Navbar from "@/components/global/Navbar";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import Footer from "@/components/global/Footer";
 import { getProfile } from "@/sanity/utils/sanity.query";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
+  ...pageMetadata(
+    "/",
+    "Cletus Ntsoereng — Software Developer",
+    "Cletus Ntsoereng is a software developer in Maseru, Lesotho building websites, web apps and custom software for schools and businesses.",
+  ),
   metadataBase: new URL("https://cletusntsoereng.com"),
   title: {
     default: "Cletus Ntsoereng — Software Developer",
     template: "%s — Cletus Ntsoereng",
   },
-  description:
-    "Software developer in Lesotho building websites, web applications, digital products, and dependable software systems for organizations worldwide.",
   applicationName: "Cletus Ntsoereng",
   authors: [{ name: "Cletus Ntsoereng", url: "https://cletusntsoereng.com" }],
   creator: "Cletus Ntsoereng",
@@ -41,41 +48,22 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  openGraph: {
-    title: "Cletus Ntsoereng — Software Developer",
-    description:
-      "Websites, applications, digital products, and software systems designed and built for real business needs.",
-    url: "https://cletusntsoereng.com",
-    siteName: "Cletus Ntsoereng",
-    locale: "en_ZA",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "Cletus Ntsoereng — Software Developer",
-    description:
-      "Websites, applications, digital products, and software systems designed and built for real business needs.",
-  },
 };
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const profiles = await getProfile();
-  const profile = profiles[0];
-  const sameAs = Object.values(profile?.socialLinks || {}).filter(
-    (url): url is string => Boolean(url),
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const profile = await getProfile();
+  const sameAs = Object.values(profile.socialLinks || {}).filter((url): url is string =>
+    Boolean(url),
   );
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: profile?.fullName || "Cletus Ntsoereng",
+    name: profile.fullName || "Cletus Ntsoereng",
     url: "https://cletusntsoereng.com",
-    image:
-      profile?.profileImage?.image ||
-      "https://cletusntsoereng.com/img/cletus-1.png",
+    image: new URL(
+      profile.profileImage?.image || "/img/cletus-1.png",
+      "https://cletusntsoereng.com",
+    ).href,
     jobTitle: "Software Developer",
     address: {
       "@type": "PostalAddress",
@@ -94,23 +82,24 @@ export default async function RootLayout({
   const structuredData = JSON.stringify(personSchema).replace(/</g, "\\u003c");
 
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body id="top">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: structuredData }}
         />
         <ThemeProvider
           defaultTheme="system"
+          disableTransitionOnChange
           attribute="class"
           enableSystem
         >
           <Navbar />
           {children}
-          <Footer
-            fullName={profile?.fullName}
-            socialLinks={profile?.socialLinks}
-          />
+          <Footer fullName={profile.fullName} socialLinks={profile.socialLinks} />
         </ThemeProvider>
       </body>
     </html>

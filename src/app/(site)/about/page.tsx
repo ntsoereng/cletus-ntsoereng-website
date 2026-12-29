@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import { FiArrowUpRight, FiDownload, FiMapPin } from "react-icons/fi";
+import { imageSource } from "@/sanity/utils/portfolio";
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { getProfile } from "@/sanity/utils/sanity.query";
@@ -39,66 +41,75 @@ const processSteps = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Learn about Cletus Ntsoereng, a software developer building websites, applications, digital products, and software systems from Maseru, Lesotho.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About Cletus Ntsoereng",
-    description:
-      "Software developer building websites, applications, digital products, and software systems.",
-    url: "/about",
-  },
-  twitter: {
-    title: "About Cletus Ntsoereng",
-    description:
-      "Software developer building websites, applications, digital products, and software systems.",
-  },
-};
+export const metadata = pageMetadata(
+  "/about",
+  "About",
+  "Meet Cletus Ntsoereng, a software developer in Maseru, Lesotho. Explore his tools and how he works with clients from planning to launch.",
+);
 
 export default async function About() {
-  const profiles = await getProfile();
-  const profile = profiles[0];
-
-  if (!profile) {
-    return null;
-  }
+  const profile = await getProfile();
 
   return (
-    <main className="section-shell pt-32 sm:pt-40">
-      <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <div className="parallax-media-frame scroll-reveal">
+    <main id="main" className="shell inside-page">
+      <section className="about-grid">
+        <div className="about-photo">
           <Image
-            className="parallax-media aspect-[4/5] w-full object-cover"
-            src={profile.profileImage.image}
-            alt={profile.profileImage.alt}
-            priority
-            width={700}
-            height={875}
+            src={imageSource(profile.profileImage?.image || "/img/profile.webp")}
+            alt={profile.profileImage?.alt || profile.fullName}
+            preload
+            width={800}
+            height={800}
+            sizes="(max-width: 720px) 90vw, 40vw"
           />
         </div>
-
-        <div className="scroll-reveal">
-          <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
-            About
-          </p>
-          <h1 className="mt-5 text-balance text-4xl font-semibold leading-tight tracking-[-0.04em] sm:text-6xl">
-            {profile.headline}
+        <div>
+          <p className="eyebrow">About me</p>
+          <h1>
+            I’m {profile.fullName.split(" ")[0]}
+            <span className="dot">.</span>
           </h1>
-          <div className="rich-text mt-8 text-lg leading-8">
-            <PortableContent value={profile.fullBio} />
+          <p className="lead">{profile.headline}</p>
+          {profile.location && (
+            <p className="location">
+              <FiMapPin aria-hidden />
+              {profile.location}
+            </p>
+          )}
+          <div className="rich-text">
+            {profile.fullBio?.length ? (
+              <PortableContent value={profile.fullBio} />
+            ) : (
+              <p>
+                {profile.shortBio ||
+                  "I work with schools and businesses to build websites and applications. My projects range from online admissions to custom tools that let teams publish their own content."}
+              </p>
+            )}
           </div>
-          <Link href="/contact" className="button-primary mt-10">
-            Contact me
-          </Link>
+          <div className="about-actions">
+            <Link href="/contact" className="button button-primary">
+              Get in touch <FiArrowUpRight aria-hidden />
+            </Link>
+            {profile.resumeURL && (
+              <a
+                className="text-link"
+                href={profile.resumeURL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Résumé <FiDownload aria-hidden />
+              </a>
+            )}
+          </div>
         </div>
-      </div>
+      </section>
 
-      {profile.skills?.length > 0 && (
-        <section className="scroll-reveal mt-20 grid gap-8 border-t border-slate-200 pt-10 dark:border-white/10 md:grid-cols-[1fr_2fr]">
-          <h2 className="text-xl font-semibold">Capabilities</h2>
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-slate-600 dark:text-slate-300">
+      {!!profile.skills?.length && (
+        <section className="section-block skills reveal">
+          <h2>
+            Tools I use<span className="dot">.</span>
+          </h2>
+          <ul>
             {profile.skills.map((skill) => (
               <li key={skill}>{skill}</li>
             ))}
@@ -106,28 +117,16 @@ export default async function About() {
         </section>
       )}
 
-      <section className="scroll-reveal mt-20 border-t border-slate-200 pt-10 dark:border-white/10">
-        <div className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-8">
-          <h2 className="text-xl font-semibold">How I work</h2>
-          <p className="max-w-2xl leading-7 text-slate-600 dark:text-slate-300">
-            A clear, collaborative process from the first conversation to
-            launch—and support beyond it.
-          </p>
-        </div>
-
-        <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="section-block">
+        <h2>
+          How I work<span className="dot">.</span>
+        </h2>
+        <ol className="process-grid">
           {processSteps.map((step, index) => (
-            <li
-              key={step.title}
-              className="border-t border-slate-200 pt-5 dark:border-white/10"
-            >
-              <span className="text-xs font-semibold tabular-nums text-brand dark:text-sky-300">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-3 font-semibold">{step.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
-                {step.description}
-              </p>
+            <li key={step.title} className="reveal">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
             </li>
           ))}
         </ol>

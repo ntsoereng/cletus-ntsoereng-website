@@ -1,40 +1,31 @@
-import { PortableTextBlock } from "sanity";
+import type { PortableTextBlock } from "sanity";
+
+type PortfolioImage = {
+  alt?: string | null;
+  image: string;
+};
 
 export type ProfileType = {
-  _id: string;
   fullName: string;
-  headline: string;
-  profileImage: {
-    alt: string;
-    image: string;
-  };
-  shortBio: string;
-  email: string;
-  fullBio: PortableTextBlock[];
-  location: string;
-  resumeURL: string;
+  headline?: string;
+  profileImage?: PortfolioImage;
+  shortBio?: string;
+  fullBio?: PortableTextBlock[];
+  location?: string;
+  resumeURL?: string;
   socialLinks?: {
     github?: string;
     linkedin?: string;
     instagram?: string;
   };
-  skills: string[];
-};
-
-export type PageType = {
-  _id: string;
-  title: string;
-  slug: string;
-  content: PortableTextBlock[];
+  skills?: string[];
 };
 
 export type ProjectType = {
-  _id: string;
   name: string;
   tagline: string;
   slug: string;
-  projectLogo: string;
-  projectUrl: string;
-  coverImage?: { alt: string | null; image: string };
-  description: PortableTextBlock[];
+  projectUrl?: string;
+  coverImage?: PortfolioImage;
+  description?: PortableTextBlock[];
 };

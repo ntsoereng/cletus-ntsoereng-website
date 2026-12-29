@@ -1,45 +1,40 @@
-import type { Metadata } from "next";
+import { FiArrowUpRight, FiMapPin } from "react-icons/fi";
+import { contactEmail } from "@/lib/navlinks";
+import { getProfile } from "@/sanity/utils/sanity.query";
+import SocialLinks from "@/components/global/SocialLinks";
+import { pageMetadata } from "@/lib/metadata";
 import ContactForm from "@/components/global/ContactForm";
 
-export const metadata: Metadata = {
-  title: "Contact a Software Developer",
-  description:
-    "Contact Cletus Ntsoereng about a website, web application, digital product, or custom software system.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact Cletus Ntsoereng",
-    description:
-      "Discuss a website, application, digital product, or custom software system.",
-    url: "/contact",
-  },
-  twitter: {
-    title: "Contact Cletus Ntsoereng",
-    description:
-      "Discuss a website, application, digital product, or custom software system.",
-  },
-};
+export const metadata = pageMetadata(
+  "/contact",
+  "Contact",
+  "Get in touch with Cletus Ntsoereng about your next website, web application or custom software project.",
+);
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const profile = await getProfile();
   return (
-    <main className="section-shell pt-32 sm:pt-40">
-      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-        <header className="scroll-reveal">
-          <h1 className="text-balance text-5xl font-semibold leading-tight tracking-[-0.045em] sm:text-6xl">
-            Contact
-          </h1>
-          <p className="mt-5 max-w-md text-lg leading-8">
-            Need a website, application, or software system? Send me a message
-            or email me at{" "}
-            <span className="font-medium text-ink dark:text-white">
-              contact [at] cletusntsoereng.com
-            </span>
-            .
+    <main id="main" className="shell inside-page contact-grid">
+      <header>
+        <p className="eyebrow">Contact</p>
+        <h1>
+          Let’s talk<span className="dot">.</span>
+        </h1>
+        <p className="lead">
+          Tell me what you’re working on, who it’s for and where you’d like some help.
+        </p>
+        <a href={`mailto:${contactEmail}`} className="text-link">
+          {contactEmail} <FiArrowUpRight aria-hidden />
+        </a>
+        {profile.location && (
+          <p className="location">
+            <FiMapPin aria-hidden />
+            {profile.location}
           </p>
-        </header>
-        <div className="scroll-reveal">
-          <ContactForm />
-        </div>
-      </div>
+        )}
+        <SocialLinks links={profile.socialLinks} />
+      </header>
+      <ContactForm />
     </main>
   );
 }

@@ -17,17 +17,24 @@ const projectType = defineType({
       validation: (rule) => rule.max(60).required(),
     }),
     defineField({
+      name: "featured",
+      title: "Prioritise on homepage",
+      description:
+        "The first two projects appear on the homepage. Featured projects come first.",
+      type: "boolean",
+      initialValue: false,
+    }),
+    defineField({
       name: "tagline",
       title: "Tagline",
       type: "string",
-      validation: (rule) => rule.max(60).required(),
+      validation: (rule) => rule.max(160).required(),
     }),
     defineField({
       name: "slug",
       title: "Slug",
       type: "slug",
-      description:
-        "Add a custom slug for the URL or generate one from the name",
+      description: "Add a custom slug for the URL or generate one from the name",
       options: { source: "name" },
       validation: (rule) => rule.required(),
     }),

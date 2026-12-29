@@ -1,18 +1,7 @@
 export const navLinks = [
-  {
-    title: "Home",
-    slug: "/",
-  },
-  {
-    title: "Work",
-    slug: "/projects",
-  },
-  {
-    title: "About",
-    slug: "/about",
-  },
-  {
-    title: "Contact",
-    slug: "/contact",
-  },
+  { title: "Home", slug: "/" },
+  { title: "Work", slug: "/projects" },
+  { title: "About", slug: "/about" },
 ];
+
+export const contactEmail = "contact@cletusntsoereng.com";

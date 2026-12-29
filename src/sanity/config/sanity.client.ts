@@ -5,6 +5,8 @@ const config: ClientConfig = {
   dataset: "production",
   apiVersion: "2025-08-17",
   useCdn: false,
+  timeout: 5000,
+  maxRetries: 0,
 };
 
 const client = createClient(config);

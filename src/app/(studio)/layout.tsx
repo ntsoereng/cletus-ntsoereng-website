@@ -1,10 +1,10 @@
-import "../globals.css";
+import type { Metadata } from "next";
 
-export default function StudioLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
+
+export default function StudioLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>{children}</body>
