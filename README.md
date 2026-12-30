@@ -10,7 +10,7 @@ Use `npm run lint` to check the code. Run `npm run build` to generate the produc
 
 ## Portfolio content
 
-- Edit the profile, biography, skills, social links and optional résumé in Sanity Studio. The homepage introduction lives in `src/app/(site)/page.tsx`. The portrait uses `public/img/cletus-1.png`.
+- Edit the profile, biography, skills, social links and optional résumé in Sanity Studio. The homepage introduction lives in `src/app/(site)/page.tsx`. The homepage portrait uses `public/img/cletus-1-cutout.webp`, a transparent cutout of `public/img/cletus-1.jpeg`.
 - Select **Prioritise on homepage** on up to two projects to feature them. The homepage shows the first two entries, with featured projects first and the oldest entry first within each group. All published projects with a slug appear on `/projects`.
 - Edit a project's tagline to update its summary on the project list and detail page. The original short labels have expanded summaries in `src/sanity/utils/portfolio.ts`.
 - Pages refresh from Sanity up to once an hour. If Sanity cannot be reached, the site can render a shorter local copy of the published portfolio from `src/sanity/utils/portfolio.ts`. Keep that copy and its images current when retiring projects.

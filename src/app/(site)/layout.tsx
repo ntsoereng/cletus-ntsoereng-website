@@ -61,7 +61,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     name: profile.fullName || "Cletus Ntsoereng",
     url: "https://cletusntsoereng.com",
     image: new URL(
-      profile.profileImage?.image || "/img/cletus-1.png",
+      profile.profileImage?.image || "/img/cletus-1-cutout.webp",
       "https://cletusntsoereng.com",
     ).href,
     jobTitle: "Software Developer",

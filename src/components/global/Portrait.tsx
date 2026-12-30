@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { FiMapPin } from "react-icons/fi";
-import portrait from "../../../public/img/cletus-1.png";
+import portrait from "../../../public/img/cletus-1-cutout.webp";
 
 export default function Portrait({ location }: { location?: string }) {
   return (
